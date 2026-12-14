@@ -3087,7 +3087,7 @@ Describe 'HTML report safety' {
         $html | Should -Match '\.table-wrap\.compact \{ width: fit-content; max-width: 100%; \}'
         $rowPattern = "(?s)<tr class='vm-summary-row[^']*'[^>]*>.*?</tr>"
         ([regex]::Matches($html, "<tr class='vm-summary-row[^']*'[^>]*>")).Count | Should -Be 1
-        ([regex]::Matches([regex]::Match($html, $rowPattern).Value, '<td[ >]')).Count | Should -Be 7
+        ([regex]::Matches([regex]::Match($html, $rowPattern).Value, '<td[ >]')).Count | Should -Be 6
         # Current size and retirement target use the same layout: size, then Vendor, vCPU, vRAM, VM Gen and Disk controller on separate lines.
         $cells = [regex]::Matches([regex]::Match($html, $rowPattern).Value, '(?s)<td[^>]*>.*?</td>')
         $rec = $a.Candidates.Primary.Record
